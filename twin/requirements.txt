@@ -1,5 +1,8 @@
-requests
-gradio
-pypdf
-openai
-python-dotenv
+requests==2.34.2
+gradio==6.33.0
+pypdf==7.2.0
+openai==3.63.0
+python-dotenv==1.2.4
+# Newer FastAPI releases crash on startup with this Gradio version
+# (get_logger() TypeError), so keep it pinned until that is resolved.
+fastapi==0.135.0

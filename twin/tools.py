@@ -10,16 +10,33 @@ pushover_token = os.getenv("PUSHOVER_TOKEN")
 
 pushover_url = "https://api.pushover.net/1/messages.json"
 
+if not (pushover_user and pushover_token):
+    print(
+        "WARNING: PUSHOVER_USER / PUSHOVER_TOKEN are not set. "
+        "Contact requests and unknown questions will only be printed to this log.",
+        flush=True,
+    )
+
 
 def push(text):
-    requests.post(
-        pushover_url,
-        data={
-            "token": pushover_token,
-            "user": pushover_user,
-            "message": text,
-        },
-    )
+    """Send a Pushover notification. Never raises, so a failed
+    notification can't break the visitor's chat."""
+    print(f"Push: {text}", flush=True)
+    if not (pushover_user and pushover_token):
+        return
+    try:
+        response = requests.post(
+            pushover_url,
+            data={
+                "token": pushover_token,
+                "user": pushover_user,
+                "message": text,
+            },
+            timeout=10,
+        )
+        response.raise_for_status()
+    except requests.RequestException as e:
+        print(f"WARNING: Pushover notification failed: {e}", flush=True)
 
 
 def record_user_details(email, name="Name not provided", notes="not provided"):
@@ -78,10 +95,14 @@ def handle_tool_calls(tool_calls):
     results = []
     for tool_call in tool_calls:
         tool_name = tool_call.function.name
-        arguments = json.loads(tool_call.function.arguments)
         print(f"Tool called: {tool_name}", flush=True)
         tool = tool_map.get(tool_name)
-        result = tool(**arguments) if tool else "Unknown tool: " + tool_name
+        try:
+            arguments = json.loads(tool_call.function.arguments or "{}")
+            result = tool(**arguments) if tool else "Unknown tool: " + tool_name
+        except Exception as e:
+            print(f"WARNING: tool {tool_name} failed: {e}", flush=True)
+            result = f"Error running tool {tool_name}: {e}"
         results.append(
             {"role": "tool", "content": json.dumps(result), "tool_call_id": tool_call.id}
         )

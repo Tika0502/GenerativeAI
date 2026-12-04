@@ -1,6 +1,12 @@
+from pathlib import Path
+
 from pypdf import PdfReader
 
-reader = PdfReader("MyResume.pdf")
+# Resolve files relative to this script, so the app works no matter
+# which folder it is started from.
+BASE_DIR = Path(__file__).resolve().parent
+
+reader = PdfReader(BASE_DIR / "MyResume.pdf")
 
 myresume = ""
 for page in reader.pages:
@@ -8,7 +14,7 @@ for page in reader.pages:
     if text:
         myresume += text
 
-with open("summary.txt", "r", encoding="utf-8") as f:
+with open(BASE_DIR / "summary.txt", "r", encoding="utf-8") as f:
     summary = f.read()
 
 TWIN_SYSTEM_PROMPT = f"""
