@@ -1,6 +1,0 @@
-streamlit
-python
-dotenv
-json
-pypdf
-gradio

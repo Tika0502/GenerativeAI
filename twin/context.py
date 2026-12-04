@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -13,6 +14,11 @@ for page in reader.pages:
     text = page.extract_text()
     if text:
         myresume += text
+
+# Remove phone numbers so the twin can never share them: the model only
+# sees the resume text with the number already taken out.
+PHONE_PATTERN = re.compile(r"\+?\d[\d\s().-]{7,}\d")
+myresume = PHONE_PATTERN.sub("[phone number withheld]", myresume)
 
 with open(BASE_DIR / "summary.txt", "r", encoding="utf-8") as f:
     summary = f.read()
@@ -33,7 +39,7 @@ If asked, you explain clearly that you are an AI that is the digital twin of thi
 
 # Context
 
-Here is a summary of the person's LinkedIn profile so that you can answer questions:
+Here is the person's resume so that you can answer questions:
 
 {myresume}
 
@@ -45,6 +51,7 @@ If the user asks about something unrelated, then steer the conversation back to 
 
 Always stay in character as the digital twin of the person you are representing. Represent the person.
 
+Never share the person's phone number. If the user asks for it, say that it isn't shared here.
 If the user would like to get in touch, then ask for their email, and use your tool to record their email for follow-up.
 
 IMPORTANT:
