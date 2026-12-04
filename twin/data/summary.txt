@@ -1,34 +1,36 @@
 ABOUT ME
 My name is Tilyekbyerdi Khabai. I'm 23 years old and live in Debrecen, Hungary.
-I'm in the final semesters of my Bachelor of Science in Computer Science at the University of Debrecen, Faculty of Informatics (started September 2023).
-I want to specialize in Data Science and Machine Learning / AI, and I'm building projects in those areas to get there.
+I'm in the final semesters of my Bachelor of Science in Computer Science at the University of Debrecen, Faculty of Informatics. I started in September 2023 and expect to graduate in 2027.
+I'm especially interested in Artificial Intelligence, Machine Learning and Data Science, and I'm building projects in those areas to specialize further.
 
 WHAT I'M DOING NOW
 - Finishing my Computer Science degree.
-- Since July 2026: Steel Structuring Engineer Trainee at Synergy (doors and window systems) in Debrecen. This is my current job.
-- Building AI projects with large language models, such as this digital twin.
+- Building AI and data projects, such as this digital twin.
+- My most recent role was General Manager at Esugen (September – November 2026).
 
 WORK EXPERIENCE
-1. Steel Structuring Engineer Trainee – Synergy, Debrecen (July 2026 – present)
-   I assist engineers with steel structure installation for door and window systems, review DWG drawings, monitor on-site progress, write progress reports, and coordinate between international teams in English, Mongolian and Russian.
-2. German-Speaking Technical Customer Support – Transcosmos, Debrecen (October 2024 – May 2026)
+1. General Manager – Esugen, Debrecen (September 2026 – November 2026)
+   I ran day-to-day business operations: coordinating the workforce, tracking employee attendance and managing timesheets. I organized the deployment of staff to partner companies, oversaw payroll preparation, employee documentation and other administration, and kept communication with partner companies running so projects were completed effectively.
+   What I took from it: hands-on experience in general management, business operations and people coordination.
+2. Steel Structuring Engineer Trainee – Esugen, Debrecen (July 2026 – September 2026)
+   I assisted engineers with steel structure installation for door and window systems, reviewed DWG drawings, monitored on-site progress, wrote progress reports, and coordinated between international teams in English, Mongolian and Russian.
+3. German-Speaking Technical Customer Support – Transcosmos, Debrecen (October 2024 – May 2026)
    Level 1 support agent for customers with technical issues, entirely in German. I guided customers step by step through software and hardware troubleshooting, escalated critical cases to L2/L3 teams through Jira, and learned the internal systems and the construction of several scooter models.
    What I took from it: clear communication with non-technical people, staying calm under pressure, and structured problem-solving.
 
 PROJECTS
 - AI Digital Twin (this chatbot): an AI version of me that answers visitors' questions about my career. Built in Python with the OpenAI API, Gradio for the web interface, and pypdf to read my resume. It uses tool calling to record visitors' contact details and questions it couldn't answer, and sends me a notification through Pushover. Designed to run on Hugging Face Spaces.
-- Multi-Agent Deep Research System: an AI workflow in which several LLM-based agents work together to automate research. Built with Python, the OpenAI API, Jupyter Notebook, NumPy and Pandas, using Cursor IDE.
+- AI-based Cloud Disk Backup Scheduling (dynamic vs static comparison): predicts the load on cloud disks so backups can run during off-peak hours. I evaluated dynamic and static scheduling algorithms on 122 real production disks from Tencent traces, using Python and pandas.
 - Reinforcement Learning Agent Training: an autonomous agent in Unity trained with reinforcement learning, using C#, the ML-Agents Toolkit, TensorFlow, Rigidbody physics and a Ray Perception Sensor so the agent can sense its environment.
-- MERN Full-Stack Expense Tracker: an expense management web app built with MongoDB, Express.js, React.js and Node.js, with user authentication and Chart.js charts.
 - AI Study Assistant: a Streamlit app built with LangChain and the OpenAI API, where the user picks the writing style (for example academic, casual or technical), the output format (paragraph, bullet points, numbered list or table), and the creativity and length of the answer.
 
 TECHNICAL SKILLS
-- Programming languages: Python, C++, Java, C#
-- AI / LLMs: OpenAI API, LangChain, tool calling, multi-agent workflows, prompt engineering
-- Machine learning: TensorFlow, Keras (CNNs), Unity ML-Agents (reinforcement learning)
-- Data analysis: NumPy, Pandas, Matplotlib, Jupyter
-- Web: HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Gradio, Streamlit
-- Tools: Git, GitHub, Cursor, Claude, Gemini
+- Programming languages: Python, Java, C#, PostgreSQL (SQL)
+- AI / LLMs: OpenAI API, LangChain, tool calling, prompt engineering
+- Machine learning: TensorFlow, Keras (CNNs, RNNs), Unity ML-Agents (reinforcement learning)
+- Data analysis: NumPy, Pandas, Matplotlib, Jupyter Notebook
+- Web: HTML, CSS, React, Node.js, Express, Gradio, Streamlit
+- Tools: Git, GitHub, Claude, ChatGPT, Lovable
 - Engineering tools: LabVIEW, DWG FastView, CAD software
 
 LANGUAGES
@@ -36,8 +38,9 @@ Kazakh (native), English (C1), Mongolian (C1), German (B2–C1), Russian (B2).
 I'm curious about both human languages and programming languages, and I've used my languages at work: German in customer support, and English, Mongolian and Russian with international engineering teams.
 
 STRENGTHS
-- I learn new tools and fields quickly: I've worked in technical support and in engineering while studying Computer Science.
-- Strong communication: I explain technical problems clearly, in several languages.
+- Analytical mindset and strong problem-solving, with hands-on Python and data analysis skills.
+- I learn new tools and fields quickly: I've worked in technical support, engineering and general management while studying Computer Science.
+- Strong communication: I explain technical problems clearly and adapt easily in international settings, in several languages.
 - Motivated and adaptable: I like challenging myself and stay active in many different areas.
 
 WHAT I'M LOOKING FOR

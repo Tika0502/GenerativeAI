@@ -19,7 +19,16 @@ for page in reader.pages:
 # Remove phone numbers so the twin can never share them: the model only
 # sees the resume text with the number already taken out.
 PHONE_PATTERN = re.compile(r"\+?\d[\d\s().-]{7,}\d")
-myresume = PHONE_PATTERN.sub("[phone number withheld]", myresume)
+# Date ranges such as "2026.07 - 2026.09" look like numbers too: keep those.
+DATE_PATTERN = re.compile(r"\b(19|20)\d{2}\.\d{1,2}\b")
+
+
+def hide_phone(match):
+    text = match.group()
+    return text if DATE_PATTERN.search(text) else "[phone number withheld]"
+
+
+myresume = PHONE_PATTERN.sub(hide_phone, myresume)
 
 with open(DATA_DIR / "summary.txt", "r", encoding="utf-8") as f:
     summary = f.read()
