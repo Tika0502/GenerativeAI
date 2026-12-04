@@ -7,6 +7,7 @@ description to get an evidence-based job fit analysis with a score and a tailore
 | Folder | Contents |
 | --- | --- |
 | [`twin/`](twin/) | The app (Gradio + OpenAI). See [twin/README.md](twin/README.md) to run it. |
+| [`docs/`](docs/) | [Project_Documentation.pdf](docs/Project_Documentation.pdf): one-page project documentation |
 | [`notebooks/`](notebooks/) | `myProject.ipynb`: the notebook where I first built and tested the twin |
 
 Built with Python, Gradio, the OpenAI API and pypdf.
