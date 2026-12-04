@@ -9,7 +9,7 @@ CSS = (STATIC_DIR / "style.css").read_text(encoding="utf-8")
 JS = (STATIC_DIR / "script.js").read_text(encoding="utf-8")
 
 # ---- Profile shown at the top of the page: edit these to update it ----
-NAME = "Tilyekbyerdi Khabai"
+from context import NAME  # noqa: E402  (one source for the name)
 INITIALS = "TK"
 ROLE = "Computer Science student · University of Debrecen · Aspiring Data Scientist & ML engineer"
 TAGS = [
@@ -29,9 +29,16 @@ EXAMPLES = [
 
 PLACEHOLDER = "Ask about my experience, projects or skills…"
 
+JOB_PLACEHOLDER = (
+    "Paste the full job description here: title, responsibilities and requirements.\n\n"
+    "Example: Junior Data Scientist at … You have a degree in Computer Science, "
+    "experience with Python and pandas, …"
+)
+
 NOTE = (
     "You're chatting with an AI version of me, built from my resume. "
-    "It can make mistakes — leave your email if you'd like me to follow up personally."
+    "It can make mistakes, so please check important details. "
+    "Leave your email in the chat if you'd like me to follow up personally."
 )
 
 HEADER_HTML = f"""

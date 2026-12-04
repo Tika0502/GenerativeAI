@@ -1,7 +1,8 @@
 # GenerativeAI – Digital Twin
 
-My AI "digital twin": a chatbot that introduces me to recruiters and visitors,
-answering questions about my studies, work experience, projects and skills.
+My AI "digital twin": a generative AI web app that introduces me to recruiters. Visitors can chat
+with an AI version of me about my studies, experience, projects and skills, or paste a job
+description to get an evidence-based job fit analysis with a score and a tailored message.
 
 | Folder | Contents |
 | --- | --- |
