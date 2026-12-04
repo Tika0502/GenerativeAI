@@ -29,4 +29,4 @@ python app.py
 | `ui.py` | Profile header, example questions and other page text |
 | `static/style.css` | Page styling (light and dark mode) |
 | `static/script.js` | Small browser behaviours, like keeping the cursor in the message box |
-| `data/` | Resume, personal summary and other facts the twin uses |
+| `data/` | Resume and personal summary the twin uses |
