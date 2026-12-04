@@ -1,7 +1,7 @@
 from openai import OpenAI
 from context import TWIN_SYSTEM_PROMPT
 from tools import tools, handle_tool_calls
-from styles import CSS, JS, EXAMPLES
+from ui import CSS, JS, EXAMPLES, HEADER_HTML, NOTE_HTML, PLACEHOLDER, NAME
 from dotenv import load_dotenv
 import gradio as gr
 
@@ -41,11 +41,27 @@ def chat(message, history):
         return ERROR_MESSAGE
 
 
+def build_demo():
+    with gr.Blocks(title=f"{NAME} · Digital Twin") as demo:
+        gr.HTML(HEADER_HTML, padding=False)
+        gr.ChatInterface(
+            chat,
+            examples=EXAMPLES,
+            chatbot=gr.Chatbot(
+                show_label=False,
+                height=520,
+                elem_classes=["twin-chat"],
+            ),
+            textbox=gr.Textbox(
+                placeholder=PLACEHOLDER,
+                show_label=False,
+                submit_btn=True,
+                elem_classes=["twin-input"],
+            ),
+        )
+        gr.HTML(NOTE_HTML, padding=False)
+    return demo
+
+
 if __name__ == "__main__":
-    gr.ChatInterface(
-        chat,
-        examples=EXAMPLES,
-        title="Digital Twin",
-        description="Talk to my AI twin about my career",
-        chatbot=gr.Chatbot(show_label=False),
-    ).launch(css=CSS, js=JS, theme=gr.themes.Base())
+    build_demo().launch(css=CSS, js=JS, theme=gr.themes.Base())

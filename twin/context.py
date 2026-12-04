@@ -6,8 +6,9 @@ from pypdf import PdfReader
 # Resolve files relative to this script, so the app works no matter
 # which folder it is started from.
 BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
 
-reader = PdfReader(BASE_DIR / "MyResume.pdf")
+reader = PdfReader(DATA_DIR / "MyResume.pdf")
 
 myresume = ""
 for page in reader.pages:
@@ -20,7 +21,7 @@ for page in reader.pages:
 PHONE_PATTERN = re.compile(r"\+?\d[\d\s().-]{7,}\d")
 myresume = PHONE_PATTERN.sub("[phone number withheld]", myresume)
 
-with open(BASE_DIR / "summary.txt", "r", encoding="utf-8") as f:
+with open(DATA_DIR / "summary.txt", "r", encoding="utf-8") as f:
     summary = f.read()
 
 TWIN_SYSTEM_PROMPT = f"""

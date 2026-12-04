@@ -1,0 +1,304 @@
+/* =============================================================
+   Digital Twin – stylesheet
+   Light theme by default; Gradio adds `.dark` to the page in
+   dark mode, which swaps the neutral colours below.
+   ============================================================= */
+
+:root {
+  --tw-accent: #4f46e5;
+  --tw-accent-hover: #4338ca;
+  --tw-accent-soft: #eef2ff;
+  --tw-user-bubble: #4f46e5;
+  --tw-gradient: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+
+  --tw-bg: #f6f7fb;
+  --tw-surface: #ffffff;
+  --tw-surface-2: #f1f3f8;
+  --tw-border: #e3e6ee;
+  --tw-text: #111827;
+  --tw-muted: #6b7280;
+
+  --tw-radius-lg: 18px;
+  --tw-radius: 14px;
+  --tw-radius-sm: 10px;
+  --tw-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.06);
+  --tw-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.dark {
+  --tw-accent: #818cf8;
+  --tw-accent-hover: #a5b4fc;
+  --tw-accent-soft: rgba(129, 140, 248, 0.14);
+  --tw-user-bubble: #4f46e5;
+
+  --tw-bg: #0b0d12;
+  --tw-surface: #13161d;
+  --tw-surface-2: #1b1f29;
+  --tw-border: #262b36;
+  --tw-text: #e8eaf0;
+  --tw-muted: #8b93a3;
+  --tw-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Page ---------- */
+footer, .show-api, .built-with { display: none !important; }
+
+html, body, gradio-app, .gradio-container {
+  background: var(--tw-bg) !important;
+}
+
+.gradio-container {
+  max-width: 860px !important;
+  margin: 0 auto !important;
+  padding: 32px 20px 24px !important;
+  font-family: var(--tw-font) !important;
+  color: var(--tw-text) !important;
+}
+
+/* ---------- Profile header ---------- */
+.html-container:has(.twin-header),
+.html-container:has(.twin-note) { padding: 0 !important; }
+
+.twin-header {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 22px 24px;
+  background: var(--tw-surface);
+  border: 1px solid var(--tw-border);
+  border-radius: var(--tw-radius-lg);
+  box-shadow: var(--tw-shadow);
+}
+
+.twin-avatar {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--tw-gradient);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.twin-header-text { min-width: 0; }
+
+.twin-name {
+  margin: 0 !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+  color: var(--tw-text) !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.twin-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--tw-accent);
+  background: var(--tw-accent-soft);
+}
+
+.twin-role {
+  margin: 4px 0 10px !important;
+  font-size: 14px !important;
+  color: var(--tw-muted) !important;
+}
+
+.twin-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.twin-tag {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--tw-text);
+  background: var(--tw-surface-2);
+  border: 1px solid var(--tw-border);
+}
+
+/* ---------- Chat window ---------- */
+.twin-chat {
+  background: var(--tw-surface) !important;
+  border: 1px solid var(--tw-border) !important;
+  border-radius: var(--tw-radius-lg) !important;
+  box-shadow: var(--tw-shadow) !important;
+  overflow: hidden;
+}
+
+.twin-chat .bubble-wrap {
+  background: transparent !important;
+  padding: 18px 18px 8px !important;
+}
+
+/* Message bubbles: Gradio nests `.message` twice, so style the outer
+   one (.user.message / .bot.message) and flatten the inner one. */
+.twin-chat .message-row .user.message,
+.twin-chat .message-row .bot.message {
+  border-radius: var(--tw-radius) !important;
+  padding: 12px 16px !important;
+  box-shadow: none !important;
+  max-width: 85%;
+}
+
+.twin-chat .message-row .user.message {
+  background: var(--tw-user-bubble) !important;
+  border: 1px solid var(--tw-user-bubble) !important;
+  border-bottom-right-radius: 4px !important;
+}
+
+.twin-chat .message-row .bot.message {
+  background: var(--tw-surface-2) !important;
+  border: 1px solid var(--tw-border) !important;
+  border-bottom-left-radius: 4px !important;
+}
+
+.twin-chat .message .message {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+/* One consistent text size for paragraphs and lists */
+.twin-chat .message .prose,
+.twin-chat .message .prose p,
+.twin-chat .message .prose li {
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
+.twin-chat .message .prose p { margin: 0 0 10px !important; }
+.twin-chat .message .prose p:last-child { margin-bottom: 0 !important; }
+.twin-chat .message .prose ul,
+.twin-chat .message .prose ol { margin: 0 0 10px !important; padding-left: 20px !important; }
+.twin-chat .message .prose li { margin: 2px 0 !important; }
+
+.twin-chat .user.message .prose,
+.twin-chat .user.message .prose * { color: #ffffff !important; }
+.twin-chat .bot.message .prose { color: var(--tw-text) !important; }
+.twin-chat .bot.message .prose a { color: var(--tw-accent) !important; }
+.twin-chat .bot.message .prose strong { color: var(--tw-text) !important; }
+
+/* Copy / retry / undo buttons under each message: quiet until hovered */
+.twin-chat .message-buttons .icon-button-wrapper {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.twin-chat .icon-button { color: var(--tw-muted) !important; }
+.twin-chat .icon-button:hover { color: var(--tw-accent) !important; }
+
+/* ---------- Example questions (shown before the first message) ---------- */
+.twin-chat .placeholder-content { padding: 8px 4px !important; }
+
+.twin-chat .examples {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px !important;
+}
+
+.twin-chat button.example {
+  background: var(--tw-surface) !important;
+  border: 1px solid var(--tw-border) !important;
+  border-radius: var(--tw-radius) !important;
+  padding: 14px 16px !important;
+  text-align: left !important;
+  font-size: 14px !important;
+  color: var(--tw-text) !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.twin-chat button.example:hover {
+  border-color: var(--tw-accent) !important;
+  background: var(--tw-accent-soft) !important;
+  transform: translateY(-1px);
+}
+
+/* ---------- Message input ---------- */
+/* Gradio wraps the input in grey group/form boxes: make them invisible */
+.gr-group:has(.twin-input),
+.styler:has(.twin-input),
+.form:has(.twin-input) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  gap: 10px !important;
+}
+
+.twin-input, .twin-input.block {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.twin-input textarea {
+  background: var(--tw-surface) !important;
+  color: var(--tw-text) !important;
+  border: 1px solid var(--tw-border) !important;
+  border-radius: var(--tw-radius) !important;
+  padding: 14px 16px !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  box-shadow: var(--tw-shadow) !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.twin-input textarea::placeholder { color: var(--tw-muted) !important; }
+.twin-input textarea:focus {
+  outline: none !important;
+  border-color: var(--tw-accent) !important;
+  box-shadow: 0 0 0 3px var(--tw-accent-soft) !important;
+}
+
+.twin-input .input-container { gap: 10px; align-items: flex-end; }
+
+.twin-input .submit-button,
+.twin-input .stop-button {
+  height: 50px;
+  min-width: 50px;
+  background: var(--tw-accent) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: var(--tw-radius) !important;
+  box-shadow: var(--tw-shadow) !important;
+  transition: background 0.15s ease;
+}
+.twin-input .submit-button:hover { background: var(--tw-accent-hover) !important; }
+.twin-input .submit-button svg { color: #ffffff !important; }
+
+/* ---------- Footer note ---------- */
+.twin-note {
+  text-align: center;
+  font-size: 12px !important;
+  color: var(--tw-muted) !important;
+  margin-top: 4px;
+}
+
+/* ---------- Scrollbar & selection ---------- */
+.twin-chat ::-webkit-scrollbar { width: 8px; }
+.twin-chat ::-webkit-scrollbar-thumb { background: var(--tw-border); border-radius: 8px; }
+::selection { background: var(--tw-accent); color: #ffffff; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .gradio-container { padding: 16px 12px !important; }
+  .twin-header { padding: 16px; gap: 14px; align-items: flex-start; }
+  .twin-avatar { width: 48px; height: 48px; font-size: 17px; }
+  .twin-name { font-size: 19px !important; }
+  .twin-chat .examples { grid-template-columns: 1fr; }
+  .twin-chat .message-row .user.message,
+  .twin-chat .message-row .bot.message { max-width: 92%; }
+}
